@@ -8,14 +8,14 @@
 
   // 1. COLE AQUI AS CREDENCIAIS DO SEU PROJETO FIREBASE:
   const firebaseConfig = {
-    apiKey: "AIzaSyC3dJNNW39bUp7Mg1_zDxsXV33pnkHtsvo",
-    authDomain: "concurso-gabriel.firebaseapp.com",
-    databaseURL: "https://concurso-gabriel-default-rtdb.europe-west1.firebasedatabase.app/",
-    projectId: "concurso-gabriel",
-    storageBucket: "concurso-gabriel.firebasestorage.app",
-    messagingSenderId: "519981434184",
-    appId: "1:519981434184:web:84e52b46ccf93b2c4adf7d"
-  };
+  apiKey: "AIzaSyC3dJNNW39bUp7Mg1_zDxsXV33pnkHtsvo",
+  authDomain: "concurso-gabriel.firebaseapp.com",
+  databaseURL: "https://concurso-gabriel-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "concurso-gabriel",
+  storageBucket: "concurso-gabriel.firebasestorage.app",
+  messagingSenderId: "519981434184",
+  appId: "1:519981434184:web:84e52b46ccf93b2c4adf7d"
+};
 
   // Caminho exclusivo dos seus dados no Realtime Database
   const DB_NODE_PATH = "estudos_osasco/gabriel_2026";
