@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudo Câmara de Osasco 01/2026 — Avança SP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra Lateral -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegação Principal">
+      <div class="brand">
+        <div class="brand-badge">EDITAL 01/2026</div>
+        <h1>Câmara de Osasco</h1>
+        <p>Banca Instituto Avança SP</p>
+      </div>
+
+      <div class="cargo-box">
+        <label for="cargoSelect">Cargo Alvo</label>
+        <select id="cargoSelect" aria-label="Selecionar cargo alvo">
+          <option value="AMBOS">Ambos os Cargos (9h e 14h30)</option>
+          <option value="ANALISTA">Analista de Sistemas e Suporte (9h)</option>
+          <option value="PROGRAMADOR">Programador de Computador (14h30)</option>
+        </select>
+      </div>
+
+      <nav class="nav-menu" role="navigation">
+        <button class="nav-btn active" data-view="painel" accesskey="1">
+          <span>1. Painel Geral</span>
+          <kbd>Alt+1</kbd>
+        </button>
+        <button class="nav-btn" data-view="revisao" accesskey="2">
+          <span>2. Revisão &amp; Vídeos</span>
+          <kbd>Alt+2</kbd>
+        </button>
+        <button class="nav-btn" data-view="pegadinhas" accesskey="3">
+          <span>3. Pegadinhas</span>
+          <kbd>Alt+3</kbd>
+        </button>
+        <button class="nav-btn" data-view="simulados" accesskey="4">
+          <span>4. Simulados</span>
+          <kbd>Alt+4</kbd>
+        </button>
+        <button class="nav-btn" data-view="erros" accesskey="5">
+          <span>5. Caderno de Erros</span>
+          <span class="badge-count" id="navErrorCount">0</span>
+        </button>
+        <button class="nav-btn" data-view="dados" accesskey="6">
+          <span>6. Backup &amp; Importar</span>
+          <kbd>Alt+6</kbd>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="btn btn-secondary btn-full" aria-label="Alternar tema claro ou escuro">
+          Alternar Tema (Claro/Escuro)
+        </button>
+        <div class="exam-meta">
+          <small>Prova: 14/02/2027 • 3h • Nota mín: 50</small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button id="menuToggle" class="btn btn-secondary mobile-only" aria-label="Abrir menu">☰ Menu</button>
+        <div class="topbar-title" id="topbarTitle">Painel de Desempenho</div>
+        <div class="countdown-pill" id="countdownPill" title="Contagem regressiva para 14/02/2027">
+          Calculando data...
+        </div>
+      </header>
+
+      <main class="content" id="mainContent" tabindex="-1">
+        <!-- VIEW 1: PAINEL -->
+        <section id="view-painel" class="view active">
+          <div class="grid-4" id="kpiCards"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>Progresso e Acerto por Matéria</h2>
+              </div>
+              <div id="subjectStatsList" class="stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Recomendação de Estudo Hoje</h2>
+              </div>
+              <div id="studySuggestionBox" class="stack"></div>
+              <hr class="divider" />
+              <h3>Pontos Fracos &amp; Revisões Vencidas</h3>
+              <div id="weakPointsBox" class="stack"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Regras Oficiais do Edital 01/2026</h2>
+            </div>
+            <div class="rules-grid">
+              <div class="rule-item">
+                <strong>Analista de Sistemas e Suporte (09h00)</strong>
+                <p>50 questões (A–E): 10 Português, 10 Mat/RLM, 30 Específicas. Peso 2,0 pts/questão. Duração: 3h.</p>
+              </div>
+              <div class="rule-item">
+                <strong>Programador de Computador (14h30)</strong>
+                <p>40 questões (A–E): 10 Português, 10 Mat/RLM, 20 Específicas. Peso 2,5 pts/questão. Duração: 3h.</p>
+              </div>
+              <div class="rule-item">
+                <strong>Aprovação e Desempate</strong>
+                <p>Nota de 0 a 100 (mínimo 50 pts). Sem desconto por erro. Desempate: 1º Específicos, 2º Português, 3º Matemática/RLM.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: REVISÃO & VÍDEOS -->
+        <section id="view-revisao" class="view">
+          <div class="filter-bar card">
+            <div class="filter-group">
+              <label for="revSubjectFilter">Matéria</label>
+              <select id="revSubjectFilter"></select>
+            </div>
+            <div class="filter-group">
+              <label for="revStatusFilter">Status</label>
+              <select id="revStatusFilter">
+                <option value="ALL">Todos os Tópicos</option>
+                <option value="DUE">Revisão Vencida / Pendente</option>
+                <option value="DONE">Já Revisados</option>
+              </select>
+            </div>
+            <div class="filter-group grow">
+              <label for="revSearchInput">Buscar Tópico</label>
+              <input type="search" id="revSearchInput" placeholder="Ex: crase, SQL, UML, regra de três..." />
+            </div>
+          </div>
+
+          <div class="revisao-layout">
+            <div class="topic-list card" id="topicListContainer"></div>
+            <div class="topic-detail card" id="topicDetailContainer">
+              <p class="muted">Selecione um tópico ao lado para iniciar a revisão.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PEGADINHAS -->
+        <section id="view-pegadinhas" class="view">
+          <div class="filter-bar card">
+            <div class="filter-group">
+              <label for="trapSubjectFilter">Filtrar por Matéria</label>
+              <select id="trapSubjectFilter"></select>
+            </div>
+            <div class="filter-group">
+              <label>&nbsp;</label>
+              <button id="startTrapQuizBtn" class="btn btn-primary">
+                Treinar Só Questões de Pegadinhas
+              </button>
+            </div>
+          </div>
+          <div id="trapsContainer" class="grid-2"></div>
+        </section>
+
+        <!-- VIEW 4: SIMULADOS -->
+        <section id="view-simulados" class="view">
+          <div id="simSetupPanel" class="card">
+            <h2>Configurar Simulado (Estilo Instituto Avança SP)</h2>
+            <p class="muted">Questões e alternativas são embaralhadas automaticamente a cada tentativa. Sem desconto por erro.</p>
+
+            <div class="grid-2 mt-1">
+              <div class="form-group">
+                <label for="simModeSelect">Modalidade do Simulado</label>
+                <select id="simModeSelect">
+                  <option value="PROVA_ANALISTA">Prova Completa — Analista de Sistemas e Suporte (50q • 3h)</option>
+                  <option value="PROVA_PROGRAMADOR">Prova Completa — Programador de Computador (40q • 3h)</option>
+                  <option value="MATERIA">Por Matéria Específica</option>
+                  <option value="TOPICO">Por Tópico Específico</option>
+                  <option value="ERRADAS">Apenas Questões Erradas (Caderno de Erros)</option>
+                  <option value="PEGADINHAS">Modo Pegadinhas da Banca</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="simSubjectGroup" style="display:none;">
+                <label for="simSubjectSelect">Escolha a Matéria</label>
+                <select id="simSubjectSelect"></select>
+              </div>
+
+              <div class="form-group" id="simTopicGroup" style="display:none;">
+                <label for="simTopicSelect">Escolha o Tópico</label>
+                <select id="simTopicSelect"></select>
+              </div>
+
+              <div class="form-group" id="simQtyGroup" style="display:none;">
+                <label for="simQtyInput">Quantidade de Questões</label>
+                <input type="number" id="simQtyInput" min="1" max="100" value="10" />
+              </div>
+            </div>
+
+            <div id="simAvailabilityNotice" class="alert alert-warning mt-1" style="display:none;"></div>
+
+            <div class="mt-1">
+              <button id="startSimBtn" class="btn btn-primary">Iniciar Simulado Agora</button>
+            </div>
+          </div>
+
+          <!-- Área de Execução do Simulado -->
+          <div id="simRunnerPanel" class="card" style="display:none;">
+            <div class="sim-header">
+              <div>
+                <span class="tag" id="simCurrentTag"></span>
+                <span id="simProgressText" class="ml-1">Questão 1 de 10</span>
+              </div>
+              <div class="timer-box" id="simTimerDisplay">03:00:00</div>
+            </div>
+
+            <div class="sim-nav-dots" id="simQuestionDots"></div>
+
+            <article class="question-box" id="simQuestionArea"></article>
+
+            <div class="sim-controls">
+              <button id="simPrevBtn" class="btn btn-secondary">← Anterior (Seta Esq)</button>
+              <button id="simNextBtn" class="btn btn-secondary">Próxima (Seta Dir) →</button>
+              <button id="simFinishBtn" class="btn btn-danger">Finalizar e Corrigir Prova</button>
+            </div>
+          </div>
+
+          <!-- Resultado Comentado -->
+          <div id="simResultPanel" style="display:none;"></div>
+        </section>
+
+        <!-- VIEW 5: CADERNO DE ERROS -->
+        <section id="view-erros" class="view">
+          <div class="card">
+            <div class="card-header">
+              <h2>Caderno de Erros Automático</h2>
+              <div class="btn-group">
+                <button id="practiceErrorsBtn" class="btn btn-primary">Refazer Todas as Erradas</button>
+                <button id="clearErrorsBtn" class="btn btn-secondary">Limpar Caderno</button>
+              </div>
+            </div>
+            <p class="muted">Toda questão que você errar nos simulados entra aqui automaticamente. Ao acertá-la em um novo treino, ela é marcada como superada.</p>
+            <div id="errorNotebookList" class="stack mt-1"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: BACKUP & IMPORTAR QUESTÕES -->
+        <section id="view-dados" class="view">
+          <div class="grid-2">
+            <div class="card">
+              <h2>Backup do Progresso (JSON)</h2>
+              <p class="muted">Exporte seu histórico de revisões espaçadas, vídeos salvos, notas de simulados e caderno de erros.</p>
+              <div class="btn-group mt-1">
+                <button id="exportProgressBtn" class="btn btn-primary">Exportar Progresso (.json)</button>
+                <label class="btn btn-secondary file-label">
+                  Importar Progresso (.json)
+                  <input type="file" id="importProgressInput" accept=".json" hidden />
+                </label>
+              </div>
+              <hr class="divider" />
+              <button id="resetAllProgressBtn" class="btn btn-danger">Zerar Todo o Progresso Local</button>
+            </div>
+
+            <div class="card">
+              <h2>Importar Questões Reais (JSON)</h2>
+              <p class="muted">Adicione questões de provas anteriores da Avança SP (Sorocaba, Americana, Rio Claro, etc.) ao banco local.</p>
+              <details class="mt-1">
+                <summary>Ver formato JSON aceito</summary>
+                <pre class="code-block">[
+  {
+    "id": "real-avancasp-01",
+    "subjectId": "portugues",
+    "topicId": "pt-crase",
+    "cargo": "AMBOS",
+    "source": "Avança SP - Pref. Americana 2023",
+    "isTrap": false,
+    "stem": "Assinale a alternativa em que o acento grave foi empregado corretamente.",
+    "options": [
+      "Refiro-me à ela.",
+      "Fui à pé para casa.",
+      "Entreguei o documento à diretora.",
+      "Começou à chover cedo.",
+      "Estou disposto à ajudar."
+    ],
+    "answerIndex": 2,
+    "explanations": [
+      "Errada: não ocorre crase antes de pronome pessoal.",
+      "Errada: 'pé' é palavra masculina.",
+      "Correta: quem entrega, entrega algo A alguém (preposição) + artigo 'a' antes de 'diretora'.",
+      "Errada: não ocorre crase antes de verbo.",
+      "Errada: não ocorre crase antes de verbo no infinitivo."
+    ]
+  }
+]</pre>
+              </details>
+              <textarea id="importQuestionsTextarea" rows="7" class="mt-1" placeholder="Cole aqui o array JSON de questões..."></textarea>
+              <div class="btn-group mt-1">
+                <button id="importQuestionsBtn" class="btn btn-primary">Adicionar Questões ao Banco</button>
+                <button id="clearCustomQuestionsBtn" class="btn btn-secondary">Remover Importadas</button>
+              </div>
+              <div id="importFeedback" class="mt-1"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Carregamento dos dados sem fetch (compatível com duplo clique file://) -->
+  <script src="data/registry.js"></script>
+  <script src="data/portugues.js"></script>
+  <script src="data/portugues_parte2.js"></script>
+  <script src="data/matematica_rlm.js"></script>
+  <script src="data/matematica_rlm_parte2.js"></script>
+  <script src="data/especificos_comuns.js"></script>
+  <script src="data/especificos_comuns_parte2.js"></script>
+  <script src="data/especificos_analista.js"></script>
+  <script src="data/especificos_programador.js"></script>
+  <script src="app.js"></script>
+  <script src="simulado_real.js"></script>
+  <script src="radar_aprovacao.js"></script>
+  <script src="player_videos.js"></script>
+</body>
+</html>
