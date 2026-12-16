@@ -10,7 +10,7 @@
   const firebaseConfig = {
     apiKey: "AIzaSyC3dJNNW39bUp7Mg1_zDxsXV33pnkHtsvo",
     authDomain: "concurso-gabriel.firebaseapp.com",
-    databaseURL: "https://concurso-gabriel-default-rtdb.europe-west1.firebasedatabase.app",
+    databaseURL: "https://concurso-gabriel-default-rtdb.europe-west1.firebasedatabase.app/",
     projectId: "concurso-gabriel",
     storageBucket: "concurso-gabriel.firebasestorage.app",
     messagingSenderId: "519981434184",
