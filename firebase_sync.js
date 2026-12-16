@@ -1,20 +1,19 @@
 /**
  * Módulo: Sincronização Automática na Nuvem (Firebase Realtime Database)
- * Com diagnóstico automático de conexão e fallback caso WebSocket seja bloqueado.
+ * Projeto: estudos-osasco-gabriel (us-central1)
  */
 (function () {
   "use strict";
 
-  // 1. COLE AQUI AS CREDENCIAIS EXATAS DO SEU PROJETO FIREBASE:
-  const firebaseConfig = {
-  apiKey: "AIzaSyC3dJNNW39bUp7Mg1_zDxsXV33pnkHtsvo",
-  authDomain: "concurso-gabriel.firebaseapp.com",
-  databaseURL: "https://concurso-gabriel-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "concurso-gabriel",
-  storageBucket: "concurso-gabriel.firebasestorage.app",
-  messagingSenderId: "519981434184",
-  appId: "1:519981434184:web:84e52b46ccf93b2c4adf7d"
-};
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCFJDtmiAO3C_QMHJ4fsRD3WqKK2lWZ4lg",
+    authDomain: "estudos-osasco-gabriel.firebaseapp.com",
+    databaseURL: "https://estudos-osasco-gabriel-default-rtdb.firebaseio.com",
+    projectId: "estudos-osasco-gabriel",
+    storageBucket: "estudos-osasco-gabriel.firebasestorage.app",
+    messagingSenderId: "584026218724",
+    appId: "1:584026218724:web:cc97f5e25e4ef0cf03ccf1"
+  };
 
   const DB_NODE_PATH = "estudos_osasco/gabriel_2026";
   const SYNC_KEYS = [
@@ -58,18 +57,26 @@
     }
   }
 
+  function shouldSyncKey(key) {
+    return SYNC_KEYS.includes(key) || key.startsWith("osasco_");
+  }
+
   function readLocalSnapshot() {
-    const snapshot = {};
-    SYNC_KEYS.forEach((key) => {
-      try {
-        const raw = localStorage.getItem(key);
-        snapshot[key] = raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        snapshot[key] = [];
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && shouldSyncKey(key)) {
+        try {
+          data[key] = JSON.parse(localStorage.getItem(key));
+        } catch (e) {
+          data[key] = localStorage.getItem(key);
+        }
       }
-    });
-    snapshot.updatedAt = Date.now();
-    return snapshot;
+    }
+    return {
+      data,
+      updatedAt: Date.now()
+    };
   }
 
   function pushLocalToCloud() {
@@ -87,7 +94,7 @@
       })
       .catch((err) => {
         console.error("Erro ao gravar no Firebase:", err);
-        updateStatus(`⚠️ Erro Firebase: ${err.code || "verifique Regras/URL"}`, "#f87171");
+        updateStatus(`⚠️ Erro Firebase: ${err.code || "verifique Regras"}`, "#f87171");
       });
   }
 
@@ -95,7 +102,7 @@
     const originalSetItem = localStorage.setItem.bind(localStorage);
     localStorage.setItem = function (key, value) {
       originalSetItem(key, value);
-      if (SYNC_KEYS.includes(key) && !isApplyingRemote) {
+      if (shouldSyncKey(key) && !isApplyingRemote) {
         pushLocalToCloud();
       }
     };
@@ -105,12 +112,8 @@
     createStatusPill();
     hookLocalStorage();
 
-    if (
-      typeof firebase === "undefined" ||
-      !FIREBASE_CONFIG.apiKey ||
-      FIREBASE_CONFIG.apiKey === "SUA_API_KEY_AQUI"
-    ) {
-      updateStatus("⚠️ Falta colar firebaseConfig em firebase_sync.js", "#fbbf24");
+    if (typeof firebase === "undefined") {
+      updateStatus("⚠️ SDK do Firebase não encontrado no HTML", "#f87171");
       return;
     }
 
@@ -121,14 +124,13 @@
       dbRef = firebase.database().ref(DB_NODE_PATH);
     } catch (initErr) {
       console.error("Erro init Firebase:", initErr);
-      updateStatus("⚠️ Config Firebase inválida (F12)", "#f87171");
+      updateStatus("⚠️ Erro ao iniciar Firebase (F12)", "#f87171");
       return;
     }
 
-    // Alerta claro se passar de 7 segundos sem resposta do servidor
     const timeoutGuard = setTimeout(() => {
       if (!connectedOnce) {
-        updateStatus("⚠️ Sem resposta: confira databaseURL e Regras (F12)", "#fbbf24");
+        updateStatus("⚠️ Sem resposta: confira Regras no Firebase (F12)", "#fbbf24");
       }
     }, 7000);
 
@@ -138,22 +140,24 @@
         connectedOnce = true;
         clearTimeout(timeoutGuard);
 
-        const remoteData = snapshot.val();
-        if (!remoteData) {
+        const remotePayload = snapshot.val();
+        if (!remotePayload || !remotePayload.data) {
           pushLocalToCloud();
           return;
         }
 
-        const localData = readLocalSnapshot();
-        const useRemote = (remoteData.updatedAt || 0) >= (localData.updatedAt || 0);
+        const remoteData = remotePayload.data;
 
         isApplyingRemote = true;
         try {
-          SYNC_KEYS.forEach((key) => {
-            const merged = useRemote
-              ? remoteData[key] || []
-              : Array.from(new Set([...(localData[key] || []), ...(remoteData[key] || [])]));
-            localStorage.setItem(key, JSON.stringify(merged));
+          Object.keys(remoteData).forEach((key) => {
+            if (shouldSyncKey(key)) {
+              const value =
+                typeof remoteData[key] === "string"
+                  ? remoteData[key]
+                  : JSON.stringify(remoteData[key]);
+              localStorage.setItem(key, value);
+            }
           });
         } finally {
           isApplyingRemote = false;
